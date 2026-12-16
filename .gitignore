@@ -17,9 +17,8 @@ Thumbs.db
 *.pem
 *.zip
 
-# Release archives are intentional backups
-!releases/*.zip
-!releases/**/*.zip
+# Local release backups are not public
+releases/
 
 # Exported scrape results (may contain personal data)
 *.csv

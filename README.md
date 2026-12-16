@@ -27,7 +27,6 @@
 - [What it does](#-what-it-does)
 - [Features](#-features)
 - [Install](#-install)
-- [Releases](#-releases)
 - [How to use](#-how-to-use)
 - [Columns](#-the-columns)
 - [Filters](#-filters)
@@ -78,19 +77,6 @@ You need Chrome version 114 or newer. To check, type `chrome://version` in the a
 5. Click the puzzle-piece icon in the Chrome toolbar and pin **Google Maps Easy Scrape**.
 
 **Updating from an older version?** Replace the old files with the new ones, then click the small reload arrow on the extension's card in `chrome://extensions`. If you changed files, reload the extension and reopen the side panel.
-
-## 📦 Releases
-
-All official extension packages are kept in the [`releases/`](releases/) folder so old and latest versions stay available as backups.
-
-### Latest release: v2.0.0
-
-- **Download:** [google-maps-easy-scrape-2.0.0-extension.zip](releases/v2.0.0/google-maps-easy-scrape-2.0.0-extension.zip)
-- **Install guide:** included inside the ZIP as `INSTALL.txt`; a copy is also available [here](releases/v2.0.0/INSTALL.txt).
-- **Chrome requirement:** 114 or newer
-- **Version:** 2.0.0
-
-After downloading the ZIP, extract it and load the extracted folder in Chrome using **Load unpacked**.
 
 ## 🚀 How to use
 
@@ -156,10 +142,6 @@ google-maps-easy-scrape/
 │   ├── sidepanel.js    # Scraping flow, state, rendering, save/filter
 │   ├── logic.js        # Helpers for filters, website labels, dedupe, CSV
 │   └── map.png         # Extension icon
-├── releases/           # Official downloadable extension packages and backups
-│   └── v2.0.0/
-│       ├── google-maps-easy-scrape-2.0.0-extension.zip
-│       └── INSTALL.txt
 ├── .github/            # Issue/PR templates and CI workflow
 ├── demo.png            # README screenshot
 ├── README.md
