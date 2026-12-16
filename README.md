@@ -27,6 +27,7 @@
 - [What it does](#-what-it-does)
 - [Features](#-features)
 - [Install](#-install)
+- [Releases](#-releases)
 - [How to use](#-how-to-use)
 - [Columns](#-the-columns)
 - [Filters](#-filters)
@@ -77,6 +78,19 @@ You need Chrome version 114 or newer. To check, type `chrome://version` in the a
 5. Click the puzzle-piece icon in the Chrome toolbar and pin **Google Maps Easy Scrape**.
 
 **Updating from an older version?** Replace the old files with the new ones, then click the small reload arrow on the extension's card in `chrome://extensions`. If you changed files, reload the extension and reopen the side panel.
+
+## 📦 Releases
+
+All official extension packages are kept in the [`releases/`](releases/) folder so old and latest versions stay available as backups.
+
+### Latest release: v2.0.0
+
+- **Download:** [google-maps-easy-scrape-2.0.0-extension.zip](releases/v2.0.0/google-maps-easy-scrape-2.0.0-extension.zip)
+- **Install guide:** included inside the ZIP as `INSTALL.txt`; a copy is also available [here](releases/v2.0.0/INSTALL.txt).
+- **Chrome requirement:** 114 or newer
+- **Version:** 2.0.0
+
+After downloading the ZIP, extract it and load the extracted folder in Chrome using **Load unpacked**.
 
 ## 🚀 How to use
 
@@ -135,13 +149,17 @@ The line under the filters, such as "Showing 42 of 97", tells you how many rows 
 
 ```text
 google-maps-easy-scrape/
-├── extension/          # Chrome extension (load this folder as unpacked)
+├── extension/          # Chrome extension source (load this folder as unpacked)
 │   ├── manifest.json   # Extension settings
 │   ├── background.js   # Opens the side panel from the toolbar icon
 │   ├── sidepanel.html  # Side panel UI
 │   ├── sidepanel.js    # Scraping flow, state, rendering, save/filter
 │   ├── logic.js        # Helpers for filters, website labels, dedupe, CSV
 │   └── map.png         # Extension icon
+├── releases/           # Official downloadable extension packages and backups
+│   └── v2.0.0/
+│       ├── google-maps-easy-scrape-2.0.0-extension.zip
+│       └── INSTALL.txt
 ├── .github/            # Issue/PR templates and CI workflow
 ├── demo.png            # README screenshot
 ├── README.md
@@ -150,44 +168,9 @@ google-maps-easy-scrape/
 
 ## 🤝 Contributing
 
-Contributions are welcome. You can help by reporting a bug, suggesting an idea, improving the README, testing in another country or language, or sending a pull request.
+Contributions are welcome through issues and pull requests. Keep changes focused, use plain JavaScript, and test on a real Google Maps search page before opening a PR.
 
-Before opening an issue, please check the existing issues first. **Never paste scraped data or personal details** such as phone numbers, names or addresses of real people into an issue or pull request. A made-up example is enough.
-
-### Quick development setup
-
-There is no build step and no package install.
-
-1. Fork this repository and clone your fork.
-2. Open `chrome://extensions` in Chrome 114 or newer.
-3. Enable **Developer mode**.
-4. Click **Load unpacked** and choose the `extension` folder.
-5. After changing a file, click the reload arrow on the extension card and reopen the side panel.
-
-### Pull requests
-
-1. Fork the repository and create a small branch, for example `fix-empty-phone` or `add-hours-column`.
-2. Keep changes focused. Several small pull requests are easier to review than one large one.
-3. Test by hand on a Google Maps search page with 30 or more results:
-   - run a full scrape and check phone, website and address;
-   - try **Stop** halfway through;
-   - try the filters and CSV download;
-   - close and reopen the side panel to confirm saved results return.
-4. If users will notice the change, add a line to `CHANGELOG.md` and update the README if needed.
-5. Open the pull request and fill in the short checklist.
-
-### Code guidelines
-
-- Plain JavaScript only. No frameworks and no build tools.
-- Keep plain helper functions in `extension/logic.js`.
-- Functions in `extension/sidepanel.js` below the "runs INSIDE the Google Maps page" comment must stay fully self-contained because they are injected into the page. They cannot use variables from outside or anything from `logic.js`.
-- Phone numbers must stay exactly as Google returns them. Do not reformat them.
-- Do not increase `CONCURRENCY` or `CHUNK_SIZE` without testing for rate limiting.
-- Do not add new permissions to `manifest.json` unless they are really needed, and explain why in the pull request.
-- Use plain, simple English for user-facing text.
-- Write short commit messages in the present tense, for example: `Fix empty phone column on listings with no address`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contributor guide and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations.
+For setup steps, testing checklist, code guidelines, and pull request rules, read [CONTRIBUTING.md](CONTRIBUTING.md). Community expectations are in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), security reports should follow [SECURITY.md](SECURITY.md), and contributions are shared under the [MIT License](LICENSE).
 
 ## 🔐 Security
 
