@@ -1,0 +1,23 @@
+{
+    "manifest_version": 3,
+    "name": "Google Maps Easy Scrape",
+    "version": "2.0",
+    "description": "Google Maps Easy Scrape by Ausaf",
+    "minimum_chrome_version": "114",
+    "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+    "host_permissions": ["https://www.google.com/maps/*"],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "action": {
+      "default_title": "Google Maps Easy Scrape"
+    },
+    "side_panel": {
+      "default_path": "sidepanel.html"
+    },
+    "icons": {
+      "16": "map.png",
+      "48": "map.png",
+      "128": "map.png"
+    }
+}

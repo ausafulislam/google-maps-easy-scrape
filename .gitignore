@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Packaged extension and signing keys (never commit keys)
+*.crx
+*.pem
+*.zip
+
+# Exported scrape results (may contain personal data)
+*.csv
