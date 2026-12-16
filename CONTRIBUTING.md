@@ -20,7 +20,7 @@ There is nothing to install and no build step.
 
 1. Fork this repository and download your copy.
 2. Open `chrome://extensions` in Chrome (version 114 or newer).
-3. Turn on **Developer mode** and click **Load unpacked**. Choose the folder that contains `manifest.json`.
+3. Turn on **Developer mode** and click **Load unpacked**. Choose the `extension` folder (the folder that contains `manifest.json`).
 4. Open a Google Maps search page and click the extension icon. The side panel opens.
 
 After you change a file, click the reload arrow on the extension's card in `chrome://extensions`, then close and reopen the side panel.
@@ -29,25 +29,16 @@ After you change a file, click the reload arrow on the extension's card in `chro
 
 | File | What it does |
 | --- | --- |
-| `manifest.json` | The extension's settings and permissions |
-| `background.js` | Makes the toolbar icon open the side panel |
-| `sidepanel.html` | The look of the side panel |
-| `sidepanel.js` | The panel's behavior, plus the small functions that run inside the Maps page |
-| `logic.js` | Plain helpers: website labels, duplicates, filters, CSV, file names |
-| `tests/test_logic.js` | Automatic checks for `logic.js` |
-| `tools/maps_place_endpoint_test.js` | A console script to re-check where the data sits if Google changes something |
+| `extension/manifest.json` | The extension's settings and permissions |
+| `extension/background.js` | Makes the toolbar icon open the side panel |
+| `extension/sidepanel.html` | The look of the side panel |
+| `extension/sidepanel.js` | The panel's behavior, plus the small functions that run inside the Maps page |
+| `extension/logic.js` | Plain helpers: website labels, duplicates, filters, CSV, file names |
+| `extension/map.png` | The extension icon |
 
-## Running the tests
+## Checking your change
 
-You need [Node.js](https://nodejs.org) 18 or newer. From the project folder:
-
-```
-node tests/test_logic.js
-```
-
-It should end with "0 failed". If you add or change something in `logic.js`, add a check for it in the same test file.
-
-The code that runs on the Maps page cannot be tested without Google Maps, so please also try your change by hand:
+The code that runs on the Maps page needs a real Google Maps tab, so please try every change by hand:
 
 1. Search for something with 30 or more results.
 2. Click **Scrape Google Maps** and let it finish. Check that phone, website and address are filled in where Maps shows them.
@@ -73,8 +64,8 @@ The code that runs on the Maps page cannot be tested without Google Maps, so ple
 These positions are not documented by Google and can change at any time. If most phone or website cells suddenly come back empty:
 
 1. Open a Maps search page, click one result, then click the Back arrow.
-2. Open the browser console (F12) and paste `tools/maps_place_endpoint_test.js`.
-3. Open an issue with what it prints. Remove anything personal first.
+2. Open the browser console (F12) and inspect the most recent `/maps/preview/place?` request in the Network tab.
+3. Open an issue with what you find. Remove anything personal first.
 
 ## Code guidelines
 
@@ -90,7 +81,7 @@ These positions are not documented by Google and can change at any time. If most
 
 1. Fork the repository and create a branch with a short name, such as `fix-empty-phone` or `add-hours-column`.
 2. Make a small, focused change. Several small pull requests are easier to review than one big one.
-3. Run `node tests/test_logic.js` and try your change by hand on Google Maps.
+3. Try your change by hand on Google Maps using the checklist above.
 4. If users will notice the change, add a line to `CHANGELOG.md` and update the README if needed.
 5. Open the pull request and fill in the short checklist.
 

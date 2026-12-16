@@ -12,6 +12,8 @@
   <img src="https://img.shields.io/badge/version-2.0-blue" alt="Version 2.0">
   <img src="https://img.shields.io/badge/Chrome-114%2B-4285F4?logo=googlechrome&logoColor=white" alt="Chrome 114 or newer">
   <img src="https://img.shields.io/badge/Manifest-V3-brightgreen" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
+  <img src="https://img.shields.io/badge/contributions-welcome-orange" alt="Contributions welcome">
 </p>
 
 <p align="center">
@@ -19,6 +21,23 @@
 </p>
 
 ---
+
+## Table of contents
+
+- [What it does](#-what-it-does)
+- [Features](#-features)
+- [Install](#-install)
+- [How to use](#-how-to-use)
+- [Columns](#-the-columns)
+- [Filters](#-filters)
+- [Good to know](#-good-to-know)
+- [Troubleshooting](#-if-something-looks-wrong)
+- [Project structure](#-project-structure)
+- [Contributing](#-contributing)
+- [Security](#-security)
+- [License](#-license)
+- [Responsible use](#-please-use-responsibly)
+- [Credits](#-credits)
 
 ## 🗺️ What it does
 
@@ -33,25 +52,28 @@ You search for businesses on Google Maps, for example "salon Korangi". The exten
 
 You can filter the table, then download it as a CSV file that opens in Excel or Google Sheets.
 
-## ✨ What is new in version 2.0
+## ✨ Features
 
-- **Side panel.** The extension now lives in Chrome's side panel instead of a small popup. It stays open while you click around, so a run is no longer lost when you click somewhere else.
-- **Much faster.** Details are read in the background instead of opening each place one by one.
-- **Progress bar and Stop button.** You can see how far it is, and stop at any time without losing what it already found.
-- **Results are saved.** Close the panel, come back later, and your last results are still there.
-- **No double entries.** The same business can no longer appear twice.
+- **Side panel.** The extension lives in Chrome's side panel instead of a small popup. It stays open while you click around, so a run is no longer lost when you click somewhere else.
+- **Fast detail loading.** Details are read in the background, a few places at a time, instead of opening every place one by one.
+- **Progress bar and Stop button.** You can see how far the run is, and stop at any time without losing what was already found.
+- **Saved results.** Close the panel, come back later, and your last results are still there.
+- **No double entries.** The same business is removed when it appears more than once, using its Google Maps place ID.
 - **Website Type column.** Facebook, Instagram, TikTok and similar links are marked "Social" so you can tell them apart from real company websites.
-- **Filters.** Show only places with a phone number, only places with a real website, or only places with a minimum rating or number of reviews.
-- **Automatic file names.** The downloaded file is named for you from your search and today's date.
+- **Useful filters.** Show only places with a phone number, only places with a real website, or only places above a minimum rating or review count.
+- **Automatic CSV file names.** Downloads are named from your search, the number of rows and today's date. You can type your own name if you prefer.
+- **Local-first.** Collected results stay in your browser until you click **Clear**.
 
 ## 📥 Install
 
 You need Chrome version 114 or newer. To check, type `chrome://version` in the address bar.
 
-1. Download or clone this project.
+### Load the extension from source
+
+1. Download or clone this repository.
 2. Open Chrome and go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the `extension` folder (the one that contains `manifest.json`).
+4. Click **Load unpacked** and select the `extension` folder (the folder that contains `manifest.json`).
 5. Click the puzzle-piece icon in the Chrome toolbar and pin **Google Maps Easy Scrape**.
 
 **Updating from an older version?** Replace the old files with the new ones, then click the small reload arrow on the extension's card in `chrome://extensions`. If you changed files, reload the extension and reopen the side panel.
@@ -97,13 +119,17 @@ The line under the filters, such as "Showing 42 of 97", tells you how many rows 
 - **Some places have no phone or website.** Many small businesses do not list them on Google. In that case the cell is simply empty.
 - **Works best with Google Maps in English.** Parts of the page are read by their English labels.
 - **If Excel changes a phone number**, for example drops the first zero, open the file through Data, then From Text/CSV, and set the Phone column to Text.
+- **Your data stays in your browser.** Results are stored locally with Chrome extension storage and are not sent to the developer.
 
 ## 🛠️ If something looks wrong
 
-- **The Scrape button is grey.** Make sure the current tab is a Google Maps search results page, not a single place.
-- **"No results were visible".** If a place's details are open, click the Back arrow in Maps and try again.
-- **Phone or website columns are suddenly empty for most places.** Google may have changed something on its side. Tell the person who maintains the extension.
-- **"Google is slowing requests down".** Wait a few minutes and try again. If it keeps happening, open `extension/sidepanel.js` and lower the number next to `CONCURRENCY` at the top.
+| Problem | What to do |
+| --- | --- |
+| The Scrape button is grey | Make sure the current tab is a Google Maps search results page, not a single place. |
+| "No results were visible" | If a place's details are open, click the Back arrow in Maps and try again. |
+| Phone or website columns are empty for most places | Google may have changed its page or request format. Please open an issue with a made-up example, not real scraped data. |
+| "Google is slowing requests down" | Wait a few minutes and try again. If it keeps happening, lower `CONCURRENCY` near the top of `extension/sidepanel.js`. |
+| The extension changed but Chrome still shows old behaviour | Reload the extension from `chrome://extensions`, then close and reopen the side panel. |
 
 ## 📁 Project structure
 
@@ -121,6 +147,64 @@ google-maps-easy-scrape/
 ├── README.md
 └── LICENSE / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md
 ```
+
+## 🤝 Contributing
+
+Contributions are welcome. You can help by reporting a bug, suggesting an idea, improving the README, testing in another country or language, or sending a pull request.
+
+Before opening an issue, please check the existing issues first. **Never paste scraped data or personal details** such as phone numbers, names or addresses of real people into an issue or pull request. A made-up example is enough.
+
+### Quick development setup
+
+There is no build step and no package install.
+
+1. Fork this repository and clone your fork.
+2. Open `chrome://extensions` in Chrome 114 or newer.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and choose the `extension` folder.
+5. After changing a file, click the reload arrow on the extension card and reopen the side panel.
+
+### Pull requests
+
+1. Fork the repository and create a small branch, for example `fix-empty-phone` or `add-hours-column`.
+2. Keep changes focused. Several small pull requests are easier to review than one large one.
+3. Test by hand on a Google Maps search page with 30 or more results:
+   - run a full scrape and check phone, website and address;
+   - try **Stop** halfway through;
+   - try the filters and CSV download;
+   - close and reopen the side panel to confirm saved results return.
+4. If users will notice the change, add a line to `CHANGELOG.md` and update the README if needed.
+5. Open the pull request and fill in the short checklist.
+
+### Code guidelines
+
+- Plain JavaScript only. No frameworks and no build tools.
+- Keep plain helper functions in `extension/logic.js`.
+- Functions in `extension/sidepanel.js` below the "runs INSIDE the Google Maps page" comment must stay fully self-contained because they are injected into the page. They cannot use variables from outside or anything from `logic.js`.
+- Phone numbers must stay exactly as Google returns them. Do not reformat them.
+- Do not increase `CONCURRENCY` or `CHUNK_SIZE` without testing for rate limiting.
+- Do not add new permissions to `manifest.json` unless they are really needed, and explain why in the pull request.
+- Use plain, simple English for user-facing text.
+- Write short commit messages in the present tense, for example: `Fix empty phone column on listings with no address`.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contributor guide and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations.
+
+## 🔐 Security
+
+Please do **not** open a public issue for a security problem. Read [SECURITY.md](SECURITY.md) to learn how to report it privately.
+
+The extension only requests the permissions it needs:
+
+| Permission | Why |
+| --- | --- |
+| `activeTab` and `scripting` | To read the results list and place details on your Google Maps tab |
+| `sidePanel` | To show the extension in Chrome's side panel |
+| `storage` | To keep your last results so they are there when you reopen the panel |
+| `https://www.google.com/maps/*` | To work only on Google Maps pages |
+
+## 📄 License
+
+This project is released under the [MIT License](LICENSE). By contributing, you agree that your contribution can be shared under the same license.
 
 ## ⚖️ Please use responsibly
 
