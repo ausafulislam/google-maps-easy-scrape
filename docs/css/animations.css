@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Motion & reduced-motion overrides (from ausaf_design_system.md)
+   ========================================================================== */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 550ms var(--ease-surface),
+    transform 550ms var(--ease-surface);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js .cards-grid [data-reveal]:nth-child(2),
+.js .info-cards [data-reveal]:nth-child(2) { transition-delay: 60ms; }
+.js .cards-grid [data-reveal]:nth-child(3),
+.js .info-cards [data-reveal]:nth-child(3) { transition-delay: 120ms; }
+.js .cards-grid [data-reveal]:nth-child(4) { transition-delay: 180ms; }
+.js .cards-grid [data-reveal]:nth-child(5) { transition-delay: 240ms; }
+.js .cards-grid [data-reveal]:nth-child(6) { transition-delay: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

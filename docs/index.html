@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Maps Easy Scrape | Chrome Extension for Business Leads</title>
+  <meta name="description" content="Collect business information from Google Maps, filter results, and export organized business data to CSV with Google Maps Easy Scrape.">
+  <meta name="author" content="Ausaf">
+  <meta name="theme-color" content="#1638ff">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Google Maps Easy Scrape | Chrome Extension for Business Leads">
+  <meta property="og:description" content="Open-source Chrome side panel extension to collect, filter, and export Google Maps business leads to CSV.">
+  <meta property="og:url" content="https://ausafulislam.github.io/google-maps-easy-scrape/">
+  <meta property="og:image" content="https://ausafulislam.github.io/google-maps-easy-scrape/assets/demo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Maps Easy Scrape | Chrome Extension for Business Leads">
+  <meta name="twitter:description" content="Collect, filter, and export Google Maps search results to CSV from Chrome's side panel.">
+  <meta name="twitter:image" content="https://ausafulislam.github.io/google-maps-easy-scrape/assets/demo.png">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Fonts from ausaf_design_system.md -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Red+Hat+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Product Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Google Maps Easy Scrape Home">
+        <img src="assets/icon.png" alt="" width="24" height="21">
+        <span>Easy Scrape<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#preview" class="nav-link">Preview</a>
+        <a href="#install" class="nav-link">Install</a>
+        <a href="https://github.com/ausafulislam/google-maps-easy-scrape" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="nav-right">
+        <a
+          href="https://github.com/ausafulislam/google-maps-easy-scrape"
+          class="btn-pill btn-pill--primary btn-pill--sm nav-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Star on GitHub</span>
+          <span class="star-badge" data-star-count hidden></span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-links">
+        <a href="#features" class="mobile-drawer-link">Features</a>
+        <a href="#preview" class="mobile-drawer-link">Preview</a>
+        <a href="#install" class="mobile-drawer-link">Install</a>
+        <a href="https://github.com/ausafulislam/google-maps-easy-scrape" class="mobile-drawer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <a
+        href="https://github.com/ausafulislam/google-maps-easy-scrape"
+        class="btn-pill btn-pill--primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Star on GitHub</span>
+        <span class="star-badge" data-star-count hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Centered Two-Font Hero (Heading, Short Desc, One Button, One Image) -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-center" data-reveal>
+          <h1 class="hero-title">
+            TURN MAPS SEARCHES <em>into organized</em> BUSINESS LEADS.
+          </h1>
+          <p class="hero-desc">
+            Collect business details directly from Google Maps inside Chrome's side panel, filter the rows that matter, and export a clean CSV file.
+          </p>
+          <a
+            href="https://github.com/ausafulislam/google-maps-easy-scrape"
+            class="btn-pill btn-pill--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Explore on GitHub</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        </div>
+
+        <figure class="hero-image-wrap" data-reveal>
+          <div class="image-frame">
+            <div class="image-frame-bar" aria-hidden="true">
+              <div class="frame-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="frame-title">
+                <img src="assets/icon.png" alt="">
+                <span class="frame-title-full">Google Maps Easy Scrape &mdash; Chrome Side Panel</span>
+                <span class="frame-title-short">Chrome Side Panel</span>
+              </div>
+              <span class="frame-meta">v2.0 &middot; MIT</span>
+            </div>
+            <div class="image-frame-body">
+              <picture>
+                <source srcset="assets/demo.webp" type="image/webp">
+                <img
+                  src="assets/demo.png"
+                  alt="Screenshot of Google Maps Easy Scrape running in Chrome's side panel alongside Google Maps search results."
+                  width="1917"
+                  height="962"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+          </div>
+          <figcaption class="hero-caption">Actual screenshot of the extension running alongside Google Maps search results in Chrome's side panel.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Features Cards on Electric Cobalt Band (NO pill button labels) -->
+    <section class="section features-band" id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow eyebrow--light">Features</span>
+          <h2 class="section-title section-title--light">
+            EVERYTHING TO <em>collect &amp; organize</em>
+          </h2>
+          <p class="section-desc section-desc--light">
+            Focused tools built inside Chrome's side panel &mdash; no popup resets, no API keys, and no external servers.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-card-top">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+              </span>
+              <span class="card-num">01</span>
+            </div>
+            <h3>Chrome Side Panel</h3>
+            <p>Stays open next to Google Maps while you scroll. Track progress live and hit Stop anytime without losing collected results.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card-top">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <span class="card-num">02</span>
+            </div>
+            <h3>Fast Background Loading</h3>
+            <p>Reads names, ratings, reviews, phones, industries, addresses, and websites in the background without opening every result.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card-top">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              </span>
+              <span class="card-num">03</span>
+            </div>
+            <h3>Smart Filtering</h3>
+            <p>Show only places with a phone number, a real business website, or ratings and review counts above your threshold.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card-top">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <span class="card-num">04</span>
+            </div>
+            <h3>Duplicate Detection</h3>
+            <p>Removes repeated listings automatically using Google Maps place IDs so your final spreadsheet stays clean.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card-top">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <span class="card-num">05</span>
+            </div>
+            <h3>Website Classification</h3>
+            <p>Separates Facebook, Instagram, TikTok, and link-in-bio pages as Social so you can spot real business websites instantly.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card-top">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <span class="card-num">06</span>
+            </div>
+            <h3>Auto-Named CSV Export</h3>
+            <p>Saves filtered rows for Excel and Google Sheets with filenames built from your search query, result count, and date.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Interactive Filter Bar & Data Preview Table -->
+    <section class="section preview-band" id="preview">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Live Filter Preview</span>
+          <h2 class="section-title">
+            FILTER BEFORE <em>you export</em>
+          </h2>
+          <p class="section-desc">
+            Try the same filter rules from <code>extension/logic.js</code> on illustrative sample data. Only matching rows go into your CSV.
+          </p>
+        </div>
+
+        <div class="filter-bar" data-reveal>
+          <div class="filter-controls">
+            <label class="check-control" for="filterPhone">
+              <input type="checkbox" id="filterPhone">
+              <span>Has phone</span>
+            </label>
+
+            <label class="check-control" for="filterSite">
+              <input type="checkbox" id="filterSite">
+              <span>Has real website</span>
+            </label>
+
+            <div class="num-control">
+              <label for="filterRating">Min rating</label>
+              <input type="number" id="filterRating" min="0" max="5" step="0.1" placeholder="0">
+            </div>
+
+            <div class="num-control">
+              <label for="filterReviews">Min reviews</label>
+              <input type="number" id="filterReviews" min="0" step="10" placeholder="0">
+            </div>
+
+            <button type="button" class="btn-pill btn-pill--outline btn-pill--sm" id="resetFilters" style="min-height: 44px;">
+              Reset
+            </button>
+          </div>
+
+          <div class="filter-meta">
+            <span class="filter-count" id="tableCount" aria-live="polite">Showing 6 of 6 sample rows</span>
+            <span class="csv-preview" id="csvFilename">dentists-in-lahore_6-results_2027-01-01.csv</span>
+          </div>
+        </div>
+
+        <div class="table-card" data-reveal>
+          <div class="table-scroll" role="region" aria-label="Illustrative sample business data table" tabindex="0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Business Name</th>
+                  <th scope="col">Rating</th>
+                  <th scope="col">Reviews</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Industry</th>
+                  <th scope="col">Address</th>
+                  <th scope="col">Website Type</th>
+                </tr>
+              </thead>
+              <tbody id="sampleTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span>Illustrative sample data &mdash; not real scraped results.</span>
+            <span>Real CSV exports also include <strong>Website</strong> and <strong>Google Maps Link</strong>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Privacy / Specs Cards + Centered Installation Steps Card -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Install &amp; Privacy</span>
+          <h2 class="section-title">
+            GET STARTED <em>in minutes</em>
+          </h2>
+          <p class="section-desc">
+            Open-source under the MIT License. Load directly from source in Chrome's Developer Mode (requires Chrome 114 or newer).
+          </p>
+        </div>
+
+        <div class="info-cards">
+          <article class="info-card" data-reveal>
+            <span class="icon-circle" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <h3>Local-First Storage</h3>
+            <p>Collected results stay inside Chrome extension storage until you click Clear. Nothing is sent to the developer.</p>
+          </article>
+
+          <article class="info-card" data-reveal>
+            <span class="icon-circle" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <h3>Minimal Permissions</h3>
+            <p>Requests only <code>activeTab</code>, <code>scripting</code>, <code>sidePanel</code>, <code>storage</code>, and Google Maps host access.</p>
+          </article>
+
+          <article class="info-card" data-reveal>
+            <span class="icon-circle" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </span>
+            <h3>Good to Know</h3>
+            <p>Google Maps returns up to ~120 results per search. Run searches by neighborhood to cover a wider area.</p>
+          </article>
+        </div>
+
+        <div class="install-card" data-reveal>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">1</span>
+              <span><strong>Clone or download</strong> the GitHub repository to your computer.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">2</span>
+              <span>Open Chrome and visit <code>chrome://extensions</code>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">3</span>
+              <span>Enable <strong>Developer mode</strong> using the toggle in the top-right corner.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">4</span>
+              <span>Click <strong>Load unpacked</strong> and select the <code>extension</code> folder containing <code>manifest.json</code>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">5</span>
+              <span>Pin <strong>Google Maps Easy Scrape</strong> and open it on any Google Maps search page.</span>
+            </li>
+          </ol>
+
+          <div class="cmd-box">
+            <code class="cmd-text">git clone https://github.com/ausafulislam/google-maps-easy-scrape.git</code>
+            <button type="button" class="copy-btn" data-copy="git clone https://github.com/ausafulislam/google-maps-easy-scrape.git">Copy</button>
+          </div>
+
+          <div class="install-cta-row">
+            <a
+              href="https://github.com/ausafulislam/google-maps-easy-scrape"
+              class="btn-pill btn-pill--primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Get the Extension on GitHub</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/ausafulislam/google-maps-easy-scrape/issues"
+              class="btn-pill btn-pill--outline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Report an Issue</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="brand">
+          <img src="assets/icon.png" alt="" width="24" height="21">
+          <span>Easy Scrape<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#features">Features</a>
+          <a href="#preview">Preview</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/ausafulislam/google-maps-easy-scrape" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ausafulislam/google-maps-easy-scrape/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-wordmark">Easy Scrape<span class="brand-dot">.</span></div>
+        <div class="footer-signature">
+          <span class="footer-editorial">open-source chrome extension</span>
+          <p class="footer-credit">&copy; 2027 Made by <a href="https://www.linkedin.com/in/ausafulislam" target="_blank" rel="noopener noreferrer">Ausaf</a> &middot; <a href="https://github.com/ausafulislam/google-maps-easy-scrape/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

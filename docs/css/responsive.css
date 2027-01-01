@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Responsive layout breakpoints
+   ========================================================================== */
+@media (max-width: 599px) {
+  .frame-title-full { display: none; }
+  .frame-title-short { display: inline; }
+  .install-cta-row .btn-pill { width: 100%; }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-padding: 32px;
+  }
+
+  .frame-meta {
+    display: inline;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .install-card {
+    padding: 36px 36px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 40px;
+    --section-space: 88px;
+  }
+
+  .nav-links {
+    display: flex;
+  }
+
+  .btn-pill.nav-cta {
+    display: inline-flex;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .mobile-drawer {
+    display: none !important;
+  }
+
+  .hero {
+    padding-top: 72px;
+    padding-bottom: 92px;
+  }
+
+  .info-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .footer-signature {
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .filter-controls {
+    grid-template-columns: 1.1fr 1.25fr 0.75fr 0.75fr auto;
+    gap: 12px;
+  }
+}
